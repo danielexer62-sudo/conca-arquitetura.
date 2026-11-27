@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" fill="none" stroke="#1c1a18" stroke-opacity=".11" stroke-width="1">
+  <path d="M0 160H480M160 0V320M320 0V320"/>
+  <path d="M0 160A160 160 0 0 1 160 0"/>
+  <circle cx="240" cy="240" r="62"/>
+  <path d="M320 40C360 20 400 60 440 40S480 30 480 30M320 80C360 60 400 100 440 80S480 70 480 70M320 120C360 100 400 140 440 120S480 110 480 110"/>
+  <path d="M0 320L160 160M160 160V320"/>
+  <path d="M320 320A160 160 0 0 1 480 160"/>
+  <path d="M160 160A80 80 0 0 1 320 160"/>
+</svg>
