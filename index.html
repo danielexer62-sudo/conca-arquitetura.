@@ -118,10 +118,10 @@
         <h2 class="contato__title" id="contato-title">Vamos conversar</h2>
         <p class="contato__lede">Conte um pouco sobre o seu projeto. Respondemos pessoalmente.</p>
         <form class="form" id="form" novalidate>
-          <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="f-tel">Telefone</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel"></div>
-          <div class="field field--full"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
-          <div class="field field--full"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" rows="3"></textarea></div>
+          <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" required></div>
+          <div class="field"><label for="f-tel">Telefone</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9()+\-\s]{8,20}"></div>
+          <div class="field field--full"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+          <div class="field field--full"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" rows="3" maxlength="1500"></textarea></div>
           <label class="check"><input type="checkbox" id="f-ok" required> <span>Concordo em ser contatado(a) pela CONCA.</span></label>
           <p class="form__msg" role="status" hidden></p>
           <button class="send" type="submit">Enviar mensagem <span aria-hidden="true">→</span></button>

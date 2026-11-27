@@ -58,13 +58,20 @@
   const WHATSAPP = "5511956872602";
   const form = document.getElementById("form");
   const msg = form.querySelector(".form__msg");
-  const v = (id) => form.querySelector(id).value.trim();
+  // Limpa o texto: tira caracteres de controle e limita o tamanho
+  const LIM = { "#f-nome": 80, "#f-tel": 20, "#f-email": 120, "#f-msg": 1500 };
+  const v = (id) => form.querySelector(id).value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E]/g, "").trim().slice(0, LIM[id] || 200);
+  let lastSend = 0;
   const say = (t) => { msg.textContent = t; msg.hidden = false; };
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!v("#f-nome")) { say("Preencha seu nome."); return form.querySelector("#f-nome").focus(); }
+    if (v("#f-email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("#f-email"))) { say("Confira o e-mail."); return form.querySelector("#f-email").focus(); }
+    if (v("#f-tel") && !/^[0-9()+\-\s]{8,20}$/.test(v("#f-tel"))) { say("Confira o telefone."); return form.querySelector("#f-tel").focus(); }
+    if (Date.now() - lastSend < 8000) { say("Aguarde alguns segundos para enviar de novo."); return; }
     if (!form.querySelector("#f-ok").checked) { say("Marque a caixa de concordância para enviar."); return; }
     const text = [`Olá, CONCA! Meu nome é ${v("#f-nome")}.`, v("#f-email") && `E-mail: ${v("#f-email")}`, v("#f-tel") && `Telefone: ${v("#f-tel")}`, v("#f-msg") && `\n${v("#f-msg")}`].filter(Boolean).join("\n");
+    lastSend = Date.now();
     if (WHATSAPP) { window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener"); return; }
     try { await navigator.clipboard.writeText(text); say("Mensagem copiada. Cole no Direct do Instagram que acabou de abrir."); }
     catch { say("Abrimos o Direct do Instagram para você falar com a CONCA."); }
