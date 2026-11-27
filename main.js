@@ -102,6 +102,13 @@
       play();
     });
     if (reduce) pauseBtn.textContent = "▶";
+    // Arrastar com o dedo troca a imagem
+    let sx = 0, sy = 0;
+    hs.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    hs.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { go(i + (dx < 0 ? 1 : -1)); play(); }
+    }, { passive: true });
     document.addEventListener("visibilitychange", () => { if (document.hidden) clearInterval(timer); else play(); });
     setTimeout(play, 2600);
   }
@@ -112,6 +119,14 @@
     wa.href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá, CONCA! Vim pelo site e gostaria de conversar sobre um projeto.")}` : "https://ig.me/m/conca.arq";
     const show = () => wa.classList.toggle("is-on", scrollY > innerHeight * 0.5 || document.documentElement.scrollHeight <= innerHeight * 1.2);
     addEventListener("scroll", show, { passive: true }); setTimeout(show, 3000);
+    // No celular o botão sai da frente quando o formulário e o rodapé estão na tela
+    const sendBtn = document.querySelector("#form"), foot = document.querySelector(".foot");
+    const seen = new Set();
+    const away = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      wa.classList.toggle("is-away", seen.size > 0);
+    });
+    [sendBtn, foot].forEach((el) => el && away.observe(el));
   }
 
   /* Cursor bolinha */

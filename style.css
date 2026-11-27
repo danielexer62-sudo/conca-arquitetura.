@@ -494,3 +494,66 @@ html.is-ready .hs { animation: unveil 1.6s cubic-bezier(0.76, 0, 0.24, 1) both; 
   .proj.reveal .proj__num, .proj.reveal .proj__name, .proj.reveal .proj__info { opacity: 1; transform: none; }
   .top.is-hidden { transform: none; }
 }
+
+/* ================= Celular ================= */
+html { -webkit-tap-highlight-color: transparent; }
+.btn:active, .contato .send:active { transform: scale(0.98); }
+.menu__wa { display: none; }
+.wa { bottom: max(clamp(16px, 2.4vw, 32px), calc(env(safe-area-inset-bottom) + 12px)); }
+
+@media (max-width: 960px) {
+  .top { padding-top: max(14px, env(safe-area-inset-top)); padding-inline: max(var(--pad), env(safe-area-inset-left)); }
+  .wa.is-away { opacity: 0; transform: translateY(16px) scale(0.92); pointer-events: none; }
+
+  /* Menu com atalho para o WhatsApp */
+  .menu__wa { display: inline-flex; justify-content: center; margin-top: 34px; padding: 18px 24px; }
+  .menu__foot { margin-top: 22px; }
+
+  /* Abertura: texto e foto dividem exatamente a tela */
+  .hero { min-height: 100svh; grid-template-rows: auto 1fr; }
+  .hero__text { padding: 118px var(--pad) 34px; }
+  .hs { min-height: 54svh; }
+  .hs__pause { width: 44px; height: 44px; }
+  .hs__cap { bottom: 40px; }
+}
+
+@media (max-width: 640px) {
+  .hero__title { font-size: clamp(2.2rem, 9.4vw, 2.8rem); line-height: 1.08; }
+  .hero__actions .btn { width: 100%; justify-content: center; padding-block: 19px; }
+
+  /* Manifesto mais confortável de ler */
+  .manifesto { padding-block: 96px; }
+  .manifesto__title { font-size: clamp(2.4rem, 11vw, 3rem); }
+  .manifesto__lines { margin: 34px 0; gap: 14px; font-size: 13px; line-height: 1.55; letter-spacing: 0.02em; }
+  .manifesto__lines p { max-width: 30ch; margin-inline: auto; }
+  .manifesto__text { font-size: 16px; }
+
+  /* Projetos em formato vertical, como no Instagram */
+  .projetos { padding-top: 96px; }
+  .projs { row-gap: 64px; }
+  .proj__media { aspect-ratio: 4 / 5; margin-bottom: 18px; }
+  .proj__name { font-size: 1.75rem; }
+
+  /* Formulário com toques mais fáceis */
+  .contato .field label { font-size: 12px; }
+  .contato .field input { min-height: 44px; }
+  .contato .check { min-height: 44px; font-size: 13px; justify-content: flex-start; text-align: left; }
+  .contato .check input { width: 20px; height: 20px; }
+  .contato .check input:checked { background-size: 17px; }
+  .contato .send { padding-block: 20px; }
+
+  /* Rodapé */
+  .foot { gap: 40px; padding-bottom: max(34px, calc(env(safe-area-inset-bottom) + 20px)); }
+  .foot__row { flex-direction: column; gap: 14px; }
+  .foot__row nav a { padding: 10px 4px; }
+}
+
+@media (max-width: 360px) {
+  .hero__text { padding-top: 104px; }
+  .btn, .contato .send { letter-spacing: 0.22em; }
+}
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {
+  .hero { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .hero__text { padding: 90px var(--pad) 30px; }
+  .hs { min-height: 100svh; }
+}
